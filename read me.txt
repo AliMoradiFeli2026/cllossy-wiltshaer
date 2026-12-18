@@ -1,0 +1,157 @@
+# Spacecraft Relative Motion and Formation Flying
+
+## Project Overview
+
+This project investigates the relative orbital dynamics of two spacecraft using the Clohessy-Wiltshire (CW) equations in the Local-Vertical Local-Horizontal (LVLH) reference frame.
+
+A target spacecraft and a chaser spacecraft are considered, with their relative motion modeled under ideal orbital dynamics and additional gravitational perturbations.
+
+The simulation incorporates differential perturbing accelerations caused by Earth's non-spherical gravitational field (J2) and the Moon's gravitational influence.
+
+The equations of motion are numerically integrated using MATLAB's ODE45 solver to investigate the evolution of relative position and velocity over time.
+
+## Project Objectives
+
+- Implement Clohessy-Wiltshire relative motion equations.
+- Model spacecraft relative dynamics in the LVLH reference frame.
+- Calculate the inertial state of the target spacecraft from classical orbital elements.
+- Investigate differential gravitational perturbations between two spacecraft.
+- Incorporate Earth's J2 gravitational perturbation.
+- Model third-body gravitational effects caused by the Moon.
+- Numerically propagate the coupled target and relative spacecraft states.
+- Visualize relative trajectories and position and velocity variations.
+
+## Mathematical Model
+
+### 1. Clohessy-Wiltshire Equations
+
+The classical CW equations describe the relative motion of a chaser spacecraft with respect to a target spacecraft in a circular reference orbit.
+
+The linearized equations are:
+
+\[
+\ddot{x}-2n\dot{y}-3n^2x=0
+\]
+
+\[
+\ddot{y}+2n\dot{x}=0
+\]
+
+\[
+\ddot{z}+n^2z=0
+\]
+
+where:
+
+- \(x\): Radial relative displacement.
+- \(y\): Along-track relative displacement.
+- \(z\): Cross-track relative displacement.
+- \(n\): Mean orbital angular velocity.
+
+### 2. Perturbed Relative Motion
+
+The simulation extends the relative dynamics by incorporating differential gravitational perturbations:
+
+\[
+\ddot{\mathbf r}_{rel}
+=
+\mathbf a_{CW}
++
+\Delta\mathbf a_{J2}
++
+\Delta\mathbf a_{3B}
+\]
+
+where:
+
+- \(\Delta\mathbf a_{J2}\) represents differential acceleration due to Earth's oblateness.
+- \(\Delta\mathbf a_{3B}\) represents differential third-body gravitational acceleration.
+
+The perturbing acceleration is calculated as the difference between the accelerations experienced by the chaser and target spacecraft.
+
+### 3. Earth's J2 Perturbation
+
+Earth's non-spherical gravitational field is modeled using the second zonal harmonic coefficient:
+
+\[
+J_2=1082.63\times10^{-6}
+\]
+
+The differential J2 acceleration is evaluated using the inertial positions of both spacecraft.
+
+### 4. Lunar Third-Body Perturbation
+
+The Moon's gravitational influence is incorporated using the differential third-body acceleration:
+
+\[
+\Delta\mathbf a_m =
+\mathbf a_m(\mathbf r_c)-\mathbf a_m(\mathbf r_t)
+\]
+
+where \(\mathbf r_c\) and \(\mathbf r_t\) represent the chaser and target inertial position vectors.
+
+## Simulation Configuration
+
+- Central body: Earth
+- Target orbit: Approximately 422 km altitude
+- Orbital inclination: 51.64 degrees
+- Initial relative radial displacement: -1 km
+- Initial relative velocity: Defined using the bounded-motion condition
+- Numerical integration: MATLAB ODE45
+- Integration duration: 10 orbital periods
+
+## Numerical Implementation
+
+The simulation uses a coupled state vector:
+
+\[
+\mathbf X =
+\begin{bmatrix}
+\delta\mathbf r\\
+\delta\mathbf v\\
+\mathbf R\\
+\mathbf V
+\end{bmatrix}
+\]
+
+where:
+
+- \(\delta\mathbf r\) and \(\delta\mathbf v\) describe the relative LVLH state.
+- \(\mathbf R\) and \(\mathbf V\) describe the target inertial state.
+
+The inertial-to-LVLH transformation is used to calculate the differential perturbing accelerations.
+
+## Software and Tools
+
+- MATLAB
+- Numerical Integration (ODE45)
+- Orbital Mechanics
+- Clohessy-Wiltshire Equations
+- LVLH Reference Frame
+- Spacecraft Relative Dynamics
+- Orbital Perturbation Analysis
+
+## Repository Contents
+
+- `Relative_Motion_CW_J2_Moon.m`: MATLAB implementation of perturbed spacecraft relative motion, including CW equations, differential J2 and lunar gravitational perturbations, numerical propagation, and visualization.
+
+## Assumptions
+
+- Earth-centered inertial reference frame for target orbital propagation.
+- Small relative separation between the chaser and target.
+- Linearized relative motion equations.
+- Prescribed circular lunar trajectory.
+- Earth's J2 perturbation is considered.
+- Differential gravitational perturbations are included in the relative equations.
+- Higher-order Earth gravity harmonics, atmospheric drag, and solar radiation pressure are neglected.
+
+## How to Run
+
+1. Clone or download this repository.
+2. Open `Relative_Motion_CW_J2_Moon.m` in MATLAB.
+3. Run the script.
+4. Examine the relative position, velocity, and trajectory plots.
+
+## Author
+
+Ali Moradi-Feli
